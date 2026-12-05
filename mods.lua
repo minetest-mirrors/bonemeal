@@ -485,6 +485,9 @@ if core.get_modpath("everness") then
 		{"everness:cursed_bush_sapling", Everness.grow_cursed_bush, "soil"},
 		{"everness:cursed_dream_tree_sapling", Everness.grow_cursed_dream_tree, "soil"},
 		{"everness:dry_tree_sapling", Everness.grow_dry_tree, "soil"},
+		{"everness:lava_tree_sapling", Everness.grow_lava_tree, "soil"},
+		{"everness:mese_tree_sapling", Everness.grow_mese_tree, "soil"},
+		{"everness:palm_tree_sapling", Everness.grow_palm_tree, "soil"},
 		{"everness:sequoia_tree_sapling", Everness.grow_sequoia_tree, "soil"},
 		{"everness:willow_tree_sapling", Everness.grow_willow_tree, "soil"}
 	})

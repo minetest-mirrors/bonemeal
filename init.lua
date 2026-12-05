@@ -165,7 +165,7 @@ local function check_crops(pos, nodename, strength, light_ok)
 		-- check if crop can grow in current light level
 		-- [1] = crop, [2] = stages, [3] = seed, [4] = can grow in dark
 		if (light_ok or crops[n][4])
-		and (nodename == crops[n][3] or nodename:find(crops[n][1])) then
+		and (nodename == crops[n][3] or nodename:find(crops[n][1], 1, true)) then
 
 			-- get stage and set next to place
 			local stage = tonumber(nodename:match("_(%d+)$")) or 0
