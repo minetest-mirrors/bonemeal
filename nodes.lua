@@ -9,7 +9,7 @@ core.register_node("bonemeal:bone_block", {
 	groups = {oddly_breakable_by_hand = 3, cracky = 3},
 	is_ground_content = false,
 	paramtype2 = "facedir",
-	sounds = default.node_sound_stone_defaults(),
+	sounds = default and default.node_sound_stone_defaults(),
 	on_place = core.rotate_node
 })
 
@@ -30,7 +30,7 @@ core.register_node("bonemeal:bone_brick", {
 	groups = {oddly_breakable_by_hand = 3, cracky = 3},
 	is_ground_content = false,
 	paramtype2 = "facedir",
-	sounds = default.node_sound_stone_defaults(),
+	sounds = default and default.node_sound_stone_defaults(),
 	on_place = core.rotate_node
 })
 
@@ -49,7 +49,7 @@ core.register_node("bonemeal:bone_tile", {
 	tiles = {"bonemeal_bone_tile.png"},
 	groups = {oddly_breakable_by_hand = 3, cracky = 3},
 	is_ground_content = false,
-	sounds = default.node_sound_stone_defaults()
+	sounds = default and default.node_sound_stone_defaults()
 })
 
 core.register_craft {
