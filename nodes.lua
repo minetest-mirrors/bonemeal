@@ -1,5 +1,12 @@
 
 local S = core.get_translator "bonemeal"
+local mod_def = core.get_modpath("default")
+local mod_mcl = core.get_modpath("mcl_sounds")
+
+-- sounds
+
+local sound = mod_def and default.node_sound_stone_defaults() or
+		mod_mcl and mcl_sounds.node_sound_stone_defaults()
 
 -- bone block
 
@@ -9,7 +16,7 @@ core.register_node("bonemeal:bone_block", {
 	groups = {oddly_breakable_by_hand = 3, cracky = 3},
 	is_ground_content = false,
 	paramtype2 = "facedir",
-	sounds = default and default.node_sound_stone_defaults(),
+	sounds = sound,
 	on_place = core.rotate_node
 })
 
@@ -30,7 +37,7 @@ core.register_node("bonemeal:bone_brick", {
 	groups = {oddly_breakable_by_hand = 3, cracky = 3},
 	is_ground_content = false,
 	paramtype2 = "facedir",
-	sounds = default and default.node_sound_stone_defaults(),
+	sounds = sound,
 	on_place = core.rotate_node
 })
 
@@ -49,7 +56,7 @@ core.register_node("bonemeal:bone_tile", {
 	tiles = {"bonemeal_bone_tile.png"},
 	groups = {oddly_breakable_by_hand = 3, cracky = 3},
 	is_ground_content = false,
-	sounds = default and default.node_sound_stone_defaults()
+	sounds = sound
 })
 
 core.register_craft {

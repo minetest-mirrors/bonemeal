@@ -112,7 +112,9 @@ end
 
 -- default farming crops
 
-if farming then
+local mod_farming = core.get_modpath("farming")
+
+if mod_farming and farming then
 
 	bonemeal:add_crop({
 		{"farming:cotton_", 8, "farming:seed_cotton"},
@@ -122,7 +124,7 @@ end
 
 -- farming redo crops
 
-if farming and farming.mod and farming.mod == "redo" then
+if mod_farming and farming and farming.mod == "redo" then
 
 	bonemeal:add_crop({
 		{"farming:tomato_", 8},

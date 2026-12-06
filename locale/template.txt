@@ -1,0 +1,20 @@
+# textdomain: bonemeal
+
+# ContentDB
+Bonemeal=
+Adds bone and bonemeal giving the ability to quickly grow plants and saplings.=
+
+# Items
+Bone Meal=
+Mulch=
+Fertiliser=
+Bone=
+Gelatin Powder=
+
+# Nodes
+Bone Block=
+Bone Brick=
+Bone Tile=
+
+# Lucky Block
+Blooming Wonderful!=

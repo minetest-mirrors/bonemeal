@@ -1,10 +1,12 @@
 # textdomain: bonemeal
 
+# ContentDB
 Bonemeal=Кісткове борошно
 Adds bone and bonemeal giving the ability to quickly grow plants and saplings.=Додає кістки та кісткове борошно, що дає можливість швидко вирощувати рослини та саджанці.
 
-Bone=Кістка
+# Items
 Bone Meal=Кісткове борошно
-Fertiliser=Добриво
-Gelatin Powder=Желатиновий порошок
 Mulch=Мульча
+Fertiliser=Добриво
+Bone=Кістка
+Gelatin Powder=Желатиновий порошок

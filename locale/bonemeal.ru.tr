@@ -1,6 +1,20 @@
-# textdomain:bonemeal
-Bone=Кость
-Bone Meal=Костная Мука
-Fertiliser=Удобрение
-#Gelatin Powder=
+# textdomain: bonemeal
+
+# ContentDB
+Bonemeal=Костная Мука
+Adds bone and bonemeal giving the ability to quickly grow plants and saplings.=Добавляет кости и костную муку, давая возможность быстро выращивать растения и саженцы.
+
+# Items
+Bone Meal=Костная мука
 Mulch=Мульча
+Fertiliser=Удобрение
+Bone=Кость
+Gelatin Powder=Желатиновый порошок
+
+# Nodes
+Bone Block=Костный блок
+Bone Brick=Костяные кирпичи
+Bone Tile=Костяная плита
+
+# Lucky Block
+Blooming Wonderful!=Потрясающе!
