@@ -476,6 +476,9 @@ end
 
 if core.get_modpath("everness") then
 
+-- wait until mods loaded, grab everness global directly (to save dependency circle)
+core.after(0, function() ; local everness = rawget(_G, "everness")
+
 	bonemeal:add_sapling({
 		{"everness:baobab_sapling", Everness.grow_baobab_tree, "soil"},
 		{"everness:coral_tree_bioluminescent_sapling",
@@ -493,6 +496,7 @@ if core.get_modpath("everness") then
 		{"everness:sequoia_tree_sapling", Everness.grow_sequoia_tree, "soil"},
 		{"everness:willow_tree_sapling", Everness.grow_willow_tree, "soil"}
 	})
+end)
 end
 
 -- bush classic fruit
