@@ -562,3 +562,17 @@ if core.get_modpath("naturalbiomes") then
 		{"naturalbiomes:bushland_blackberrybush_sapling", reduce_timer, "soil"}
 	})
 end
+
+-- X Farming
+
+if core.get_modpath("x_farming") then
+
+	-- Register trees
+	bonemeal:add_sapling({
+		{"x_farming:christmas_tree_sapling", x_farming.grow_christmas_tree, "soil"},
+		{"x_farming:kiwi_sapling", x_farming.grow_kiwi_tree, "soil"},
+		{"x_farming:large_cactus_with_fruit_seedling", x_farming.grow_large_cactus, "sand"},
+		{"x_farming:jungle_with_cocoa_sapling", x_farming.grow_jungle_tree, "soil"},
+		{"x_farming:pine_nut_sapling", x_farming.grow_pine_nut_tree, "soil"},
+	})
+end

@@ -151,7 +151,11 @@ local function check_crops(pos, nodename, strength, light_ok)
 
 			if next_node then
 
-				core.set_node(pos, {name = next_node, param2 = def.place_param2})
+				if def.after_destruct then -- avoid weirdness
+					core.swap_node(pos, {name = next_node, param2 = def.place_param2})
+				else
+					core.set_node(pos, {name = next_node, param2 = def.place_param2})
+				end
 
 				particle_effect(pos)
 			end
@@ -165,7 +169,7 @@ local function check_crops(pos, nodename, strength, light_ok)
 		-- check if crop can grow in current light level
 		-- [1] = crop, [2] = stages, [3] = seed, [4] = can grow in dark
 		if (light_ok or crops[n][4])
-		and (nodename == crops[n][3] or nodename:find(crops[n][1], 1, true)) then
+		and (nodename == crops[n][3] or nodename:find(crops[n][1], 1, true) == 1) then
 
 			-- get stage and set next to place
 			local stage = tonumber(nodename:match("_(%d+)$")) or 0
