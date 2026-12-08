@@ -477,25 +477,28 @@ end
 if core.get_modpath("everness") then
 
 -- wait until mods loaded, grab everness global directly (to save dependency circle)
-core.after(0, function() ; local Everness = rawget(_G, "Everness")
+core.after(0, function()
 
+	local evertable = rawget(_G, "Everness")
+	if evertable then
 	bonemeal:add_sapling({
-		{"everness:baobab_sapling", Everness.grow_baobab_tree, "soil"},
+		{"everness:baobab_sapling", evertable.grow_baobab_tree, "soil"},
 		{"everness:coral_tree_bioluminescent_sapling",
-				Everness.coral_tree_bioluminescent, "soil"},
-		{"everness:coral_tree_sapling", Everness.grow_coral_tree, "soil"},
-		{"everness:crystal_bush_sapling", Everness.grow_crystal_bush, "soil"},
-		{"everness:crystal_tree_large_sapling", Everness.grow_crystal_large_tree, "soil"},
-		{"everness:crystal_tree_sapling", Everness.grow_crystal_tree, "soil"},
-		{"everness:cursed_bush_sapling", Everness.grow_cursed_bush, "soil"},
-		{"everness:cursed_dream_tree_sapling", Everness.grow_cursed_dream_tree, "soil"},
-		{"everness:dry_tree_sapling", Everness.grow_dry_tree, "soil"},
-		{"everness:lava_tree_sapling", Everness.grow_lava_tree, "soil"},
-		{"everness:mese_tree_sapling", Everness.grow_mese_tree, "soil"},
-		{"everness:palm_tree_sapling", Everness.grow_palm_tree, "soil"},
-		{"everness:sequoia_tree_sapling", Everness.grow_sequoia_tree, "soil"},
-		{"everness:willow_tree_sapling", Everness.grow_willow_tree, "soil"}
+				evertable.coral_tree_bioluminescent, "soil"},
+		{"everness:coral_tree_sapling", evertable.grow_coral_tree, "soil"},
+		{"everness:crystal_bush_sapling", evertable.grow_crystal_bush, "soil"},
+		{"everness:crystal_tree_large_sapling", evertable.grow_crystal_large_tree, "soil"},
+		{"everness:crystal_tree_sapling", evertable.grow_crystal_tree, "soil"},
+		{"everness:cursed_bush_sapling", evertable.grow_cursed_bush, "soil"},
+		{"everness:cursed_dream_tree_sapling", evertable.grow_cursed_dream_tree, "soil"},
+		{"everness:dry_tree_sapling", evertable.grow_dry_tree, "soil"},
+		{"everness:lava_tree_sapling", evertable.grow_lava_tree, "soil"},
+		{"everness:mese_tree_sapling", evertable.grow_mese_tree, "soil"},
+		{"everness:palm_tree_sapling", evertable.grow_palm_tree, "soil"},
+		{"everness:sequoia_tree_sapling", evertable.grow_sequoia_tree, "soil"},
+		{"everness:willow_tree_sapling", evertable.grow_willow_tree, "soil"}
 	})
+	end
 end)
 end
 
