@@ -123,7 +123,7 @@ end
 
 -- sounds
 
-local bone_sounds=  {
+local bone_sounds = {
 	footstep = {name = "default_hard_footstep", gain = 0.2},
 	dug = {name = "default_hard_footstep", gain = 1.0},
 	place = {name = "default_place_node_hard", gain = 1.0}
@@ -144,14 +144,14 @@ core.register_node("bonemeal:bone_block", {
 	on_place = core.rotate_node
 })
 
-core.register_craft {
+core.register_craft({
 	output = "bonemeal:bone_block",
 	recipe = {
 		{"bonemeal:bone", "bonemeal:bone", "bonemeal:bone"},
 		{"bonemeal:bone", "bonemeal:bone", "bonemeal:bone"},
 		{"bonemeal:bone", "bonemeal:bone", "bonemeal:bone"}
 	}
-}
+})
 
 -- bone brick
 
@@ -165,13 +165,13 @@ core.register_node("bonemeal:bone_brick", {
 	on_place = core.rotate_node
 })
 
-core.register_craft {
+core.register_craft({
 	output = "bonemeal:bone_brick 4",
 	recipe = {
 		{"bonemeal:bone_block", "bonemeal:bone_block"},
 		{"bonemeal:bone_block", "bonemeal:bone_block"}
 	}
-}
+})
 
 -- tiled bone
 
@@ -183,18 +183,17 @@ core.register_node("bonemeal:bone_tile", {
 	sounds = bone_sounds
 })
 
-core.register_craft {
+core.register_craft({
 	output = "bonemeal:bone_tile 9",
 	recipe = {
 		{"bonemeal:bone_block", "bonemeal:bone_block", "bonemeal:bone_block"},
 		{"bonemeal:bone_block", "bonemeal:bone_block", "bonemeal:bone_block"},
 		{"bonemeal:bone_block", "bonemeal:bone_block", "bonemeal:bone_block"}
 	}
-}
+})
 
 -- blocks back to bone
 
-core.register_craft { output = "bonemeal:bone 9", recipe = {{"bonemeal:bone_block"}} }
-core.register_craft { output = "bonemeal:bone 9", recipe = {{"bonemeal:bone_brick"}} }
-core.register_craft { output = "bonemeal:bone 9", recipe = {{"bonemeal:bone_tile"}} }
-
+core.register_craft({ output = "bonemeal:bone 9", recipe = {{"bonemeal:bone_block"}} })
+core.register_craft({ output = "bonemeal:bone 9", recipe = {{"bonemeal:bone_brick"}} })
+core.register_craft({ output = "bonemeal:bone 9", recipe = {{"bonemeal:bone_tile"}} })

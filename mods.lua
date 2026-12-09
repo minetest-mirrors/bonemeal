@@ -30,11 +30,11 @@ local flowers = {}
 for node, def in pairs(core.registered_nodes) do
 
 	if def.groups and def.groups.flower
-	and not node:find("waterlily")
-	and not node:find("seaweed")
-	and not node:find("xdecor:potted_")
-	and not node:find("df_farming:")
-	and not node:find("xnether:") then
+	and not node:find("waterlily", 1, true)
+	and not node:find("seaweed", 1, true)
+	and not node:find("xdecor:potted_", 1, true)
+	and not node:find("df_farming:", 1, true)
+	and not node:find("xnether:", 1, true) then
 		flowers[#flowers + 1] = node
 	end
 end
@@ -121,14 +121,17 @@ end
 
 -- Add dye recipes
 
-if core.get_modpath("dye") then
+local dye_mod = core.get_modpath("mcl_dyes") and "mcl_dyes:"
+		or core.get_modpath("dye") and "dye:"
+
+if dye_mod then
 
 	local bonemeal_dyes = {bonemeal = "white", fertiliser = "green", mulch = "brown"}
 
 	for mat, dye in pairs(bonemeal_dyes) do
 
 		core.register_craft({
-			output = "dye:" .. dye .. " 4",
+			output = dye_mod .. dye .. " 4",
 			recipe = {
 				{"bonemeal:" .. mat}
 			}

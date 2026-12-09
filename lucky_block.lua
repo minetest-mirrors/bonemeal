@@ -25,6 +25,7 @@ end
 
 lucky_block:add_blocks({
 	{"lig"},
+	{"dro", {"bonemeal:bone"}, 10},
 	{"dro", {"bonemeal:mulch"}, 10},
 	{"dro", {"bonemeal:bonemeal"}, 10},
 	{"dro", {"bonemeal:fertiliser"}, 10},

@@ -8,6 +8,7 @@ bonemeal = {}
 local S = core.get_translator("bonemeal")
 local path = core.get_modpath("bonemeal")
 local min, max, random = math.min, math.max, math.random
+local get_node, registered_nodes = core.get_node, core.registered_nodes
 
 -- creative check helper
 
@@ -23,35 +24,36 @@ local crops = {}
 local saplings = {}
 local deco = {}
 
--- particle effect
+-- particle effect and sound
+
+local particle_def = { -- create table once
+	amount = 4,
+	time = 0.15,
+	minvel = {x = -0.5, y = 1, z = -0.5},
+	maxvel = {x = 0.5, y = 2, z = 0.5},
+	minacc = {x = -1, y = -1, z = -1},
+	maxacc = {x = 1, y = 1, z = 1},
+	minexptime = 1,
+	maxexptime = 1,
+	minsize = 1.5,
+	maxsize = 3,
+	texture = "bonemeal_particle.png",
+	glow = 5
+}
+
+if core.features.particlespawner_tweenable then
+	particle_def.texture = "bonemeal_particle_animated.png"
+	particle_def.animation = {
+		type = 'vertical_frames', aspect_w = 8, aspect_h = 8, length = 0.5
+	}
+end
 
 local function particle_effect(pos)
 
-	local def = {
-		amount = 4,
-		time = 0.15,
-		minpos = pos,
-		maxpos = pos,
-		minvel = {x = -0.5, y = 1, z = -0.5},
-		maxvel = {x = 0.5, y = 2, z = 0.5},
-		minacc = {x = -1, y = -1, z = -1},
-		maxacc = {x = 1, y = 1, z = 1},
-		minexptime = 1,
-		maxexptime = 1,
-		minsize = 1.5,
-		maxsize = 3,
-		texture = "bonemeal_particle.png",
-		glow = 5
-	}
+	particle_def.minpos = pos
+	particle_def.maxpos = pos
 
-	if core.features.particlespawner_tweenable then
-		def.texture = "bonemeal_particle_animated.png"
-		def.animation = {
-			type = 'vertical_frames', aspect_w = 8, aspect_h = 8, length = 0.5
-		}
-	end
-
-	core.add_particlespawner(def)
+	core.add_particlespawner(particle_def)
 end
 
 local function sfx(pos)
@@ -67,7 +69,7 @@ local function grow_tree(pos, object)
 		core.remove_node(pos)
 		core.spawn_tree(pos, object) -- grow L-system tree
 
-	elseif type(object) == "string" and core.registered_nodes[object] then
+	elseif type(object) == "string" and registered_nodes[object] then
 
 		core.set_node(pos, {name = object}) -- place node
 
@@ -82,7 +84,7 @@ end
 local function check_sapling(pos, sapling_node, strength, light_ok)
 
 	-- what is sapling placed on?
-	local under =  core.get_node({x = pos.x, y = pos.y - 1, z = pos.z}).name
+	local under =  get_node({x = pos.x, y = pos.y - 1, z = pos.z}).name
 
 	-- check list for sapling and function
 	for n = 1, #saplings do
@@ -112,7 +114,7 @@ local function check_sapling(pos, sapling_node, strength, light_ok)
 
 				particle_effect(pos) ; sfx(pos)
 
-				if math.random(5 - strength) == 1 then
+				if random(5 - strength) == 1 then
 					grow_tree(pos, saplings[n][2])
 				end
 
@@ -126,27 +128,29 @@ end
 
 local function check_crops(pos, nodename, strength, light_ok)
 
-	local def = core.registered_nodes[nodename] ; if not def then return end
+	local def = registered_nodes[nodename] ; if not def then return end
 
-	-- check if crop has next_plant and enough light
-	if def.next_plant and light_ok then
+	if def.next_plant and light_ok then -- do we have a next_plant and good lighting
+
+		local current_name = nodename
 
 		for g = 1, strength do
 
-			def = core.registered_nodes[core.get_node(pos).name]
+			def = registered_nodes[current_name]
 
 			local next_node = def and def.next_plant
 
-			if next_node then
+			if not next_node then return true end
 
-				if def.after_destruct then -- avoid weirdness
-					core.swap_node(pos, {name = next_node, param2 = def.place_param2})
-				else
-					core.set_node(pos, {name = next_node, param2 = def.place_param2})
-				end
-
-				particle_effect(pos)
+			if def.after_destruct then -- avoid weirdness
+				core.swap_node(pos, {name = next_node, param2 = def.place_param2})
+			else
+				core.set_node(pos, {name = next_node, param2 = def.place_param2})
 			end
+
+			current_name = next_node
+
+			particle_effect(pos)
 		end
 
 		sfx(pos) ; return true
@@ -166,7 +170,7 @@ local function check_crops(pos, nodename, strength, light_ok)
 
 			if next_nodename == nodename then return end
 
-			def = core.registered_nodes[next_nodename]
+			def = registered_nodes[next_nodename]
 
 			if not def then return end
 
@@ -186,14 +190,6 @@ local function check_soil(pos, nodename, strength)
 	-- set radius according to strength
 	local side = strength - 1
 	local tall = max(strength - 2, 0)
-
-	-- get area of land with free space above
-	local dirt = core.find_nodes_in_area_under_air(
-		{x = pos.x - side, y = pos.y - tall, z = pos.z - side},
-		{x = pos.x + side, y = pos.y + tall, z = pos.z + side}, {nodename})
-
-	if #dirt == 0 then return end
-
 	local grass, decor = {}, {}
 
 	-- choose grass and decoration to use on dirt patch
@@ -209,6 +205,13 @@ local function check_soil(pos, nodename, strength)
 
 	if #grass == 0 and #decor == 0 then return end
 
+	-- get area of land with free space above
+	local dirt = core.find_nodes_in_area_under_air(
+		{x = pos.x - side, y = pos.y - tall, z = pos.z - side},
+		{x = pos.x + side, y = pos.y + tall, z = pos.z + side}, {nodename})
+
+	if #dirt == 0 then return end
+
 	-- loop through found dirt and place plants
 	for i = 1, #dirt do
 
@@ -223,7 +226,7 @@ local function check_soil(pos, nodename, strength)
 
 		if nod and nod ~= "" then
 
-			local def = core.registered_nodes[nod]
+			local def = registered_nodes[nod]
 			local p2 = (def and def.place_param2) or 0
 
 			if def then core.set_node(p, {name = nod, param2 = p2}) end
@@ -242,8 +245,8 @@ local function use_checks(user, pointed_thing)
 
 	-- get position and node info
 	local pos = pointed_thing.under
-	local node = core.get_node(pos)
-	local def = core.registered_items[node.name]
+	local node = get_node(pos)
+	local def = registered_nodes[node.name]
 	local dirt = def and def.groups
 
 	if not dirt then return end
@@ -298,7 +301,7 @@ end
 
 local function add_new(add_to, items)
 
-	for _,item in pairs(items) do
+	for _, item in pairs(items) do
 
 		if item ~= "" and not check_for(add_to, item) then
 --print("-- added", item)
@@ -368,15 +371,13 @@ end
 function bonemeal:on_use(pos, strength, node)
 
 	-- get node pointed at
-	local node = node or core.get_node(pos)
+	local node = node or get_node(pos)
 
 	-- return if nothing there
 	if node.name == "ignore" then return end
 
 	-- make sure strength is between 1 and 4
-	strength = strength or 1
-	strength = max(strength, 1)
-	strength = min(strength, 4)
+	strength = min(max(strength or 1, 1), 4)
 
 	-- papyrus and cactus
 	if node.name == "default:papyrus" then
@@ -416,14 +417,10 @@ function bonemeal:on_use(pos, strength, node)
 	end
 
 	-- check for sapling growth
-	if check_sapling(pos, node.name, strength, light_ok) then
-		return true
-	end
+	if check_sapling(pos, node.name, strength, light_ok) then return true end
 
 	-- check for crop growth
-	if check_crops(pos, node.name, strength, light_ok) then
-		return true
-	end
+	if check_crops(pos, node.name, strength, light_ok) then return true end
 end
 
 -- Helper
@@ -444,7 +441,7 @@ local function on_use(itemstack, user, pointed_thing, strength)
 	return itemstack
 end
 
--- mulch (strength 1)
+-- Mulch (strength 1)
 
 core.register_craftitem("bonemeal:mulch", {
 	description = S("Mulch"),
@@ -455,7 +452,7 @@ core.register_craftitem("bonemeal:mulch", {
 	end
 })
 
--- bonemeal (strength 2)
+-- Bonemeal (strength 2)
 
 core.register_craftitem("bonemeal:bonemeal", {
 	description = S("Bone Meal"),
@@ -466,7 +463,7 @@ core.register_craftitem("bonemeal:bonemeal", {
 	end
 })
 
--- fertiliser (strength 3)
+-- Fertiliser (strength 3)
 
 core.register_craftitem("bonemeal:fertiliser", {
 	description = S("Fertiliser"),
@@ -481,13 +478,13 @@ core.register_craftitem("bonemeal:fertiliser", {
 
 dofile(path .. "/items.lua")
 
--- add support for mods when all loaded
+-- Add mod support when all has loaded
 
 core.after(0, function()
 	dofile(path .. "/mods.lua")
 end)
 
--- lucky block support
+-- Lucky block support
 
 if core.get_modpath("lucky_block") then
 	dofile(path .. "/lucky_block.lua")
