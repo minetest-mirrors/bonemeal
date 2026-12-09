@@ -1,7 +1,7 @@
-minetest mod Bonemeal
-=====================
+Bonemeal API
+============
 
-FARM mod that helps and featured the farming to quickly grow samplings, crops, grass, etc
+A simple API to add bonemeal support for your crops, dirt types, and saplings to have them grow faster.
 
 Information
 -----------
@@ -11,7 +11,7 @@ made from a tree trunk surrounded by leaves and Fertiliser is a mix of both,
 each of which can be used to quickly grow saplings, crops and grass/decoration,
 papyrus on top of dirt and cactus on sand.
 
-Support for ethereal saplings/crops, farming redo crops and moretrees saplings are included.
+This API has basic support for minetest_game saplings and crops, add the `bonemeal_mods` mod for additional support for popular mods like Ethereal, MoreTrees and more.
 
 ![](screenshot.jpg)
 
@@ -31,11 +31,9 @@ Mulch has a strength of 1, Bonemeal 2 and Fertiliser 3. This means the stronger
 the item, the more chance of growing saplings in low light, making crops sprout
 quicker or simply decorate a larger area with grass and flowers.
 
-#### Dependencies
+#### Optional Dependencies
 
-Dependencies: default
-
-Optional Dependencies: farming, ethereal, moretrees, lucky_block, moretrees, flowers, dye, ferns, dryplants, df_trees, df_farming, df_primordial_items, everness
+default, lucky_block, dye
 
 Lucky Blocks: 7
 
@@ -43,7 +41,7 @@ Lucky Blocks: 7
 
 The [`api.txt`](api.txt) document shows how to add your own saplings,
 crops and grasses to the list by using one of the 3 commands included and
-the [`mod.lua`](mod.lua) file gives you many examples by using some of the
+the [`mod.lua`](mod.lua) file gives you examples by using some of the
 popular mods available.
 
 https://forum.minetest.net/viewtopic.php?f=9&t=16446
@@ -200,6 +198,10 @@ https://forum.minetest.net/viewtopic.php?f=9&t=16446
 * Tweak n Tidy code
 * Update textures and add new sfx
 * Use next_plant when found in crops
+
+## Version 1.9
+
+* Separate the main Bonemeal API and move the MOD Support into it's own mod.
 
 ## LICENSE
 

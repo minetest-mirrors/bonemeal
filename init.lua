@@ -1,30 +1,18 @@
 
--- MineClonia / VoxeLibre check
-
-local mcl = core.get_modpath("mcl_core")
-
 -- global
 
-bonemeal = {
-	item_list = {
-		bucket_water = mcl and "mcl_buckets:bucket_water" or "bucket:bucket_water",
-		bucket_empty = mcl and "mcl_buckets:bucket_empty" or "bucket:bucket_empty",
-		dirt = mcl and "mcl_core:dirt" or "default:dirt",
-		torch = mcl and "mcl_torches:torch" or "default:torch",
-		coral = mcl and "mcl_ocean:dead_horn_coral_block" or "default:coral_skeleton"
-	}
-}
+bonemeal = {}
 
 -- translation support and vars
 
 local S = core.get_translator("bonemeal")
-local a = bonemeal.item_list
 local path = core.get_modpath("bonemeal")
 local min, max, random = math.min, math.max, math.random
 
 -- creative check helper
 
 local creative_mode_cache = core.settings:get_bool("creative_mode")
+
 function bonemeal.is_creative(name)
 	return creative_mode_cache or core.check_player_privs(name, {creative = true})
 end
@@ -438,8 +426,6 @@ function bonemeal:on_use(pos, strength, node)
 	end
 end
 
---= Items
-
 -- Helper
 
 local function on_use(itemstack, user, pointed_thing, strength)
@@ -491,119 +477,15 @@ core.register_craftitem("bonemeal:fertiliser", {
 	end
 })
 
--- bone
+-- Add bonemeal items and nodes
 
-core.register_craftitem("bonemeal:bone", {
-	description = S("Bone"),
-	inventory_image = "bonemeal_bone.png",
-	groups = {bone = 1}
-})
+dofile(path .. "/items.lua")
 
--- gelatin powder
+-- add support for mods when all loaded
 
-core.register_craftitem("bonemeal:gelatin_powder", {
-	description = S("Gelatin Powder"),
-	inventory_image = "bonemeal_gelatin_powder.png",
-	groups = {food_gelatin = 1, flammable = 2}
-})
-
---= Recipes
-
--- gelatin powder
-
-core.register_craft({
-	output = "bonemeal:gelatin_powder 4",
-	recipe = {
-		{"group:bone", "group:bone", "group:bone"},
-		{a.bucket_water, a.bucket_water, a.bucket_water},
-		{a.bucket_water, a.torch, a.bucket_water}
-	},
-	replacements = {
-		{a.bucket_water, a.bucket_empty .. " 5"}
-	}
-})
-
--- bonemeal (from bone)
-
-core.register_craft({
-	type = "cooking",
-	output = "bonemeal:bonemeal 2",
-	recipe = "group:bone",
-	cooktime = 4
-})
-
--- bonemeal (from player bones)
-
-if core.settings:get_bool("bonemeal.disable_deathbones_recipe") ~= true then
-
-	core.register_craft({
-		output = "bonemeal:bone 2",
-		recipe = {{"bones:bones"}}
-	})
-end
-
--- bonemeal (from coral skeleton)
-
-core.register_craft({
-	output = "bonemeal:bonemeal 2",
-	recipe = {{a.coral}}
-})
-
--- mulch
-
-core.register_craft({
-	output = "bonemeal:mulch 4",
-	recipe = {
-		{"group:tree", "group:leaves", "group:leaves"},
-		{"group:leaves", "group:leaves", "group:leaves"},
-		{"group:leaves", "group:leaves", "group:leaves"}
-	}
-})
-
-core.register_craft({
-	output = "bonemeal:mulch",
-	recipe = {
-		{"group:seed", "group:seed", "group:seed"},
-		{"group:seed", "group:seed", "group:seed"},
-		{"group:seed", "group:seed", "group:seed"}
-	}
-})
-
-core.register_craft({
-	type = "fuel",
-	recipe = "bonemeal:mulch",
-	burntime = 3
-})
-
--- fertiliser
-
-core.register_craft({
-	output = "bonemeal:fertiliser 2",
-	recipe = {{"bonemeal:bonemeal", "bonemeal:mulch"}}
-})
-
--- add bones to dirt
-
-if core.registered_items[a.dirt] then
-
-	core.override_item(a.dirt, {
-		drop = {
-			max_items = 1,
-			items = {
-				{items = {"bonemeal:bone"}, rarity = 40},
-				{items = {a.dirt}}
-			}
-		}
-	})
-end
-
--- add support for mods
-
-dofile(path .. "/mods.lua")
-
--- bone blocks
-
-dofile(path .. "/nodes.lua")
+core.after(0, function()
+	dofile(path .. "/mods.lua")
+end)
 
 -- lucky block support
 
