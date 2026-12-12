@@ -177,7 +177,9 @@ local function check_crops(pos, node, strength, light_ok)
 
 			if not def then return end
 
-			core.set_node(pos, {name = next_nodename, param2 = def.place_param2})
+			local p2 = def.place_param2 or node.param2 -- param2 with backup
+
+			core.set_node(pos, {name = next_nodename, param2 = p2})
 
 			particle_effect(pos) ; sfx(pos)
 
