@@ -126,8 +126,9 @@ end
 
 -- crops check
 
-local function check_crops(pos, nodename, strength, light_ok)
+local function check_crops(pos, node, strength, light_ok)
 
+	local nodename = node.name
 	local def = registered_nodes[nodename] ; if not def then return end
 
 	if def.next_plant and light_ok then -- do we have a next_plant and good lighting
@@ -142,10 +143,12 @@ local function check_crops(pos, nodename, strength, light_ok)
 
 			if not next_node then return true end
 
+			local p2 = def.place_param2 or node.param2 -- param2 with backup
+
 			if def.after_destruct then -- avoid weirdness
-				core.swap_node(pos, {name = next_node, param2 = def.place_param2})
+				core.swap_node(pos, {name = next_node, param2 = p2})
 			else
-				core.set_node(pos, {name = next_node, param2 = def.place_param2})
+				core.set_node(pos, {name = next_node, param2 = p2})
 			end
 
 			current_name = next_node
@@ -420,7 +423,7 @@ function bonemeal:on_use(pos, strength, node)
 	if check_sapling(pos, node.name, strength, light_ok) then return true end
 
 	-- check for crop growth
-	if check_crops(pos, node.name, strength, light_ok) then return true end
+	if check_crops(pos, node, strength, light_ok) then return true end
 end
 
 -- Helper
