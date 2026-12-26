@@ -432,6 +432,11 @@ end
 
 if has("x_farming") then
 
+	bonemeal:add_crop({
+		{"x_farming:melon_", 8, "x_farming:seed_melon"},
+		{"x_farming:pumpkin_", 8, "x_farming:seed_pumpkin"}
+	})
+
 	bonemeal:add_sapling({
 		{"x_farming:christmas_tree_sapling", x_farming.grow_christmas_tree, "soil"},
 		{"x_farming:kiwi_sapling", x_farming.grow_kiwi_tree, "soil"},

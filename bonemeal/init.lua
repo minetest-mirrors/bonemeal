@@ -131,6 +131,34 @@ local function check_crops(pos, node, strength, light_ok)
 	local nodename = node.name
 	local def = registered_nodes[nodename] ; if not def then return end
 
+	for n = 1, #crops do -- loop through registered crops first
+
+		-- check if crop can grow in current light level
+		-- [1] = crop, [2] = stages, [3] = seed, [4] = can grow in dark
+		if (light_ok or crops[n][4])
+		and (nodename == crops[n][3] or nodename:find(crops[n][1], 1, true) == 1) then
+
+			-- get stage and set next to place
+			local stage = tonumber(nodename:match("_(%d+)$")) or 0
+			local new_stage = min(stage + strength, crops[n][2])
+			local next_nodename = crops[n][1] .. new_stage
+
+			if next_nodename == nodename then return end
+
+			def = registered_nodes[next_nodename]
+
+			if not def then return end
+
+			local p2 = def.place_param2 or node.param2 -- param2 with backup
+
+			core.set_node(pos, {name = next_nodename, param2 = p2})
+
+			particle_effect(pos) ; sfx(pos)
+
+			return true
+		end
+	end
+
 	if def.next_plant and light_ok then -- do we have a next_plant and good lighting
 
 		local current_name = nodename
@@ -157,34 +185,6 @@ local function check_crops(pos, node, strength, light_ok)
 		end
 
 		sfx(pos) ; return true
-	end
-
-	for n = 1, #crops do -- loop through registered crops
-
-		-- check if crop can grow in current light level
-		-- [1] = crop, [2] = stages, [3] = seed, [4] = can grow in dark
-		if (light_ok or crops[n][4])
-		and (nodename == crops[n][3] or nodename:find(crops[n][1], 1, true) == 1) then
-
-			-- get stage and set next to place
-			local stage = tonumber(nodename:match("_(%d+)$")) or 0
-			local new_stage = min(stage + strength, crops[n][2])
-			local next_nodename = crops[n][1] .. new_stage
-
-			if next_nodename == nodename then return end
-
-			def = registered_nodes[next_nodename]
-
-			if not def then return end
-
-			local p2 = def.place_param2 or node.param2 -- param2 with backup
-
-			core.set_node(pos, {name = next_nodename, param2 = p2})
-
-			particle_effect(pos) ; sfx(pos)
-
-			return true
-		end
 	end
 end
 
